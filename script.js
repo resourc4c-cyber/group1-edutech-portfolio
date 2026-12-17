@@ -43,6 +43,16 @@ document.querySelectorAll(".filter-btn").forEach((button) => {
   });
 });
 
+document.querySelectorAll(".video-poster").forEach((button) => {
+  const container = button.closest(".media-container");
+  const video = container.querySelector("video");
+
+  button.addEventListener("click", () => {
+    video.play().catch(() => {});
+  });
+  video.addEventListener("play", () => container.classList.add("is-playing"));
+});
+
 const memberTrack = document.querySelector("#member-track");
 Array.from(memberTrack.children).forEach((member) => {
   const duplicate = member.cloneNode(true);
