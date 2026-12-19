@@ -45,12 +45,9 @@ document.querySelectorAll(".filter-btn").forEach((button) => {
 
 document.querySelectorAll(".video-poster").forEach((button) => {
   const container = button.closest(".media-container");
-  const video = container.querySelector("video");
-
   button.addEventListener("click", () => {
-    video.play().catch(() => {});
+    container.classList.add("is-playing");
   });
-  video.addEventListener("play", () => container.classList.add("is-playing"));
 });
 
 const memberTrack = document.querySelector("#member-track");
